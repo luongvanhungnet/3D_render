@@ -1,0 +1,7 @@
+Vân Sơn · Hoạt ảnh đi bộ
+Model và clip Walk gốc: Animated Human của Quaternius (CC0 1.0).
+https://opengameart.org/content/animated-human-low-poly
+https://creativecommons.org/publicdomain/zero/1.0/
+Trang phục, tóc búi và kiếm đeo lưng được bổ sung trong Blender.
+Atlas PNG RGBA: cột là frame, hàng là hướng. Mỗi ô 256 × 256 px.
+Điểm neo tính từ góc trên trái của mỗi ô, đặt ở mặt đất dưới nhân vật.

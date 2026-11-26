@@ -1,0 +1,1279 @@
+{
+  "image": "atlas.png",
+  "atlasSize": {
+    "width": 2048,
+    "height": 4096
+  },
+  "frameSize": {
+    "width": 256,
+    "height": 256
+  },
+  "animation": "walk",
+  "loop": true,
+  "directionsCount": 16,
+  "framesPerDirection": 8,
+  "durationMsPerFrame": 129.167,
+  "pivot": {
+    "x": 128.0,
+    "y": 205.6963
+  },
+  "coordinateSystem": "Pixels from top-left. Pivot is in frame-local coordinates and marks the ground under the character.",
+  "directionConvention": "Camera azimuth relative to the front of the character. Direction 0 is front view.",
+  "directions": [
+    {
+      "index": 0,
+      "angleDegrees": 0.0,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-00-00.png",
+          "x": 0,
+          "y": 0,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-00-01.png",
+          "x": 256,
+          "y": 0,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-00-02.png",
+          "x": 512,
+          "y": 0,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-00-03.png",
+          "x": 768,
+          "y": 0,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-00-04.png",
+          "x": 1024,
+          "y": 0,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-00-05.png",
+          "x": 1280,
+          "y": 0,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-00-06.png",
+          "x": 1536,
+          "y": 0,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-00-07.png",
+          "x": 1792,
+          "y": 0,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "angleDegrees": 22.5,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-01-00.png",
+          "x": 0,
+          "y": 256,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-01-01.png",
+          "x": 256,
+          "y": 256,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-01-02.png",
+          "x": 512,
+          "y": 256,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-01-03.png",
+          "x": 768,
+          "y": 256,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-01-04.png",
+          "x": 1024,
+          "y": 256,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-01-05.png",
+          "x": 1280,
+          "y": 256,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-01-06.png",
+          "x": 1536,
+          "y": 256,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-01-07.png",
+          "x": 1792,
+          "y": 256,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "angleDegrees": 45.0,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-02-00.png",
+          "x": 0,
+          "y": 512,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-02-01.png",
+          "x": 256,
+          "y": 512,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-02-02.png",
+          "x": 512,
+          "y": 512,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-02-03.png",
+          "x": 768,
+          "y": 512,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-02-04.png",
+          "x": 1024,
+          "y": 512,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-02-05.png",
+          "x": 1280,
+          "y": 512,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-02-06.png",
+          "x": 1536,
+          "y": 512,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-02-07.png",
+          "x": 1792,
+          "y": 512,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "angleDegrees": 67.5,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-03-00.png",
+          "x": 0,
+          "y": 768,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-03-01.png",
+          "x": 256,
+          "y": 768,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-03-02.png",
+          "x": 512,
+          "y": 768,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-03-03.png",
+          "x": 768,
+          "y": 768,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-03-04.png",
+          "x": 1024,
+          "y": 768,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-03-05.png",
+          "x": 1280,
+          "y": 768,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-03-06.png",
+          "x": 1536,
+          "y": 768,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-03-07.png",
+          "x": 1792,
+          "y": 768,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "angleDegrees": 90.0,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-04-00.png",
+          "x": 0,
+          "y": 1024,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-04-01.png",
+          "x": 256,
+          "y": 1024,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-04-02.png",
+          "x": 512,
+          "y": 1024,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-04-03.png",
+          "x": 768,
+          "y": 1024,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-04-04.png",
+          "x": 1024,
+          "y": 1024,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-04-05.png",
+          "x": 1280,
+          "y": 1024,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-04-06.png",
+          "x": 1536,
+          "y": 1024,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-04-07.png",
+          "x": 1792,
+          "y": 1024,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "angleDegrees": 112.5,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-05-00.png",
+          "x": 0,
+          "y": 1280,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-05-01.png",
+          "x": 256,
+          "y": 1280,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-05-02.png",
+          "x": 512,
+          "y": 1280,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-05-03.png",
+          "x": 768,
+          "y": 1280,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-05-04.png",
+          "x": 1024,
+          "y": 1280,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-05-05.png",
+          "x": 1280,
+          "y": 1280,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-05-06.png",
+          "x": 1536,
+          "y": 1280,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-05-07.png",
+          "x": 1792,
+          "y": 1280,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "angleDegrees": 135.0,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-06-00.png",
+          "x": 0,
+          "y": 1536,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-06-01.png",
+          "x": 256,
+          "y": 1536,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-06-02.png",
+          "x": 512,
+          "y": 1536,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-06-03.png",
+          "x": 768,
+          "y": 1536,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-06-04.png",
+          "x": 1024,
+          "y": 1536,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-06-05.png",
+          "x": 1280,
+          "y": 1536,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-06-06.png",
+          "x": 1536,
+          "y": 1536,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-06-07.png",
+          "x": 1792,
+          "y": 1536,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "angleDegrees": 157.5,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-07-00.png",
+          "x": 0,
+          "y": 1792,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-07-01.png",
+          "x": 256,
+          "y": 1792,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-07-02.png",
+          "x": 512,
+          "y": 1792,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-07-03.png",
+          "x": 768,
+          "y": 1792,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-07-04.png",
+          "x": 1024,
+          "y": 1792,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-07-05.png",
+          "x": 1280,
+          "y": 1792,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-07-06.png",
+          "x": 1536,
+          "y": 1792,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-07-07.png",
+          "x": 1792,
+          "y": 1792,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "angleDegrees": 180.0,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-08-00.png",
+          "x": 0,
+          "y": 2048,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-08-01.png",
+          "x": 256,
+          "y": 2048,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-08-02.png",
+          "x": 512,
+          "y": 2048,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-08-03.png",
+          "x": 768,
+          "y": 2048,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-08-04.png",
+          "x": 1024,
+          "y": 2048,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-08-05.png",
+          "x": 1280,
+          "y": 2048,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-08-06.png",
+          "x": 1536,
+          "y": 2048,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-08-07.png",
+          "x": 1792,
+          "y": 2048,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "angleDegrees": 202.5,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-09-00.png",
+          "x": 0,
+          "y": 2304,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-09-01.png",
+          "x": 256,
+          "y": 2304,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-09-02.png",
+          "x": 512,
+          "y": 2304,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-09-03.png",
+          "x": 768,
+          "y": 2304,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-09-04.png",
+          "x": 1024,
+          "y": 2304,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-09-05.png",
+          "x": 1280,
+          "y": 2304,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-09-06.png",
+          "x": 1536,
+          "y": 2304,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-09-07.png",
+          "x": 1792,
+          "y": 2304,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "angleDegrees": 225.0,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-10-00.png",
+          "x": 0,
+          "y": 2560,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-10-01.png",
+          "x": 256,
+          "y": 2560,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-10-02.png",
+          "x": 512,
+          "y": 2560,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-10-03.png",
+          "x": 768,
+          "y": 2560,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-10-04.png",
+          "x": 1024,
+          "y": 2560,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-10-05.png",
+          "x": 1280,
+          "y": 2560,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-10-06.png",
+          "x": 1536,
+          "y": 2560,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-10-07.png",
+          "x": 1792,
+          "y": 2560,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "angleDegrees": 247.5,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-11-00.png",
+          "x": 0,
+          "y": 2816,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-11-01.png",
+          "x": 256,
+          "y": 2816,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-11-02.png",
+          "x": 512,
+          "y": 2816,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-11-03.png",
+          "x": 768,
+          "y": 2816,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-11-04.png",
+          "x": 1024,
+          "y": 2816,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-11-05.png",
+          "x": 1280,
+          "y": 2816,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-11-06.png",
+          "x": 1536,
+          "y": 2816,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-11-07.png",
+          "x": 1792,
+          "y": 2816,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "angleDegrees": 270.0,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-12-00.png",
+          "x": 0,
+          "y": 3072,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-12-01.png",
+          "x": 256,
+          "y": 3072,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-12-02.png",
+          "x": 512,
+          "y": 3072,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-12-03.png",
+          "x": 768,
+          "y": 3072,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-12-04.png",
+          "x": 1024,
+          "y": 3072,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-12-05.png",
+          "x": 1280,
+          "y": 3072,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-12-06.png",
+          "x": 1536,
+          "y": 3072,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-12-07.png",
+          "x": 1792,
+          "y": 3072,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "angleDegrees": 292.5,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-13-00.png",
+          "x": 0,
+          "y": 3328,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-13-01.png",
+          "x": 256,
+          "y": 3328,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-13-02.png",
+          "x": 512,
+          "y": 3328,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-13-03.png",
+          "x": 768,
+          "y": 3328,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-13-04.png",
+          "x": 1024,
+          "y": 3328,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-13-05.png",
+          "x": 1280,
+          "y": 3328,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-13-06.png",
+          "x": 1536,
+          "y": 3328,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-13-07.png",
+          "x": 1792,
+          "y": 3328,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "angleDegrees": 315.0,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-14-00.png",
+          "x": 0,
+          "y": 3584,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-14-01.png",
+          "x": 256,
+          "y": 3584,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-14-02.png",
+          "x": 512,
+          "y": 3584,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-14-03.png",
+          "x": 768,
+          "y": 3584,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-14-04.png",
+          "x": 1024,
+          "y": 3584,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-14-05.png",
+          "x": 1280,
+          "y": 3584,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-14-06.png",
+          "x": 1536,
+          "y": 3584,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-14-07.png",
+          "x": 1792,
+          "y": 3584,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "angleDegrees": 337.5,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk-15-00.png",
+          "x": 0,
+          "y": 3840,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 0.0
+        },
+        {
+          "index": 1,
+          "file": "frames/walk-15-01.png",
+          "x": 256,
+          "y": 3840,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 3.1
+        },
+        {
+          "index": 2,
+          "file": "frames/walk-15-02.png",
+          "x": 512,
+          "y": 3840,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 6.2
+        },
+        {
+          "index": 3,
+          "file": "frames/walk-15-03.png",
+          "x": 768,
+          "y": 3840,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 9.3
+        },
+        {
+          "index": 4,
+          "file": "frames/walk-15-04.png",
+          "x": 1024,
+          "y": 3840,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 12.4
+        },
+        {
+          "index": 5,
+          "file": "frames/walk-15-05.png",
+          "x": 1280,
+          "y": 3840,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 15.5
+        },
+        {
+          "index": 6,
+          "file": "frames/walk-15-06.png",
+          "x": 1536,
+          "y": 3840,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 18.6
+        },
+        {
+          "index": 7,
+          "file": "frames/walk-15-07.png",
+          "x": 1792,
+          "y": 3840,
+          "width": 256,
+          "height": 256,
+          "sourceFrame": 21.7
+        }
+      ]
+    }
+  ],
+  "source": {
+    "name": "Animated Human",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "url": "https://opengameart.org/content/animated-human-low-poly",
+    "adaptation": "Costume, hair and sword scabbard added in Blender."
+  }
+}
