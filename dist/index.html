@@ -8,6 +8,7 @@
 <title>Vân Sơn · Linh Vân Đài</title>
 <link rel="stylesheet" href="duel.css">
 <script src="duel.js" defer></script>
+<script src="scenery.js" defer></script>
 </head>
 <body>
 <main>
@@ -16,7 +17,8 @@
     <div class="modes"><a class="library" href="bao-cao.html">Báo cáo 2D và 3D</a><a class="library" href="sprite.html">Bộ sprite gốc</a></div>
   </header>
   <section class="arena" aria-label="Trận đấu tại Linh Vân Đài">
-    <canvas width="1280" height="720" aria-label="Vân Sơn và Nguyệt Liên giao đấu trên đài đá"></canvas>
+    <canvas class="scenery" width="960" height="540" aria-hidden="true"></canvas>
+    <canvas class="combat" width="1280" height="720" aria-label="Vân Sơn và Nguyệt Liên giao đấu trên đài đá"></canvas>
     <div class="hud">
       <div class="fighter jade"><div class="name"><strong>Vân Sơn</strong><span id="hp-a">100 / 100</span></div><progress id="life-a" max="100" value="100" aria-label="Sinh lực Vân Sơn"></progress></div>
       <span class="versus" aria-hidden="true">✦</span>
@@ -33,6 +35,7 @@
       <button id="mode" type="button" disabled>Tự điều khiển</button>
       <button id="pause" type="button" disabled>Tạm dừng</button>
       <button id="reset" type="button" disabled>Đấu lại</button>
+      <button id="scenery-motion" type="button" aria-pressed="false" disabled>Chuyển động nền</button>
     </div>
     <div class="moves" aria-label="Di chuyển và kỹ năng">
       <button id="left" type="button" aria-label="Di chuyển trái" disabled>◀</button>

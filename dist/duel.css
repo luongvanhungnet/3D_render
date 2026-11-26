@@ -26,3 +26,7 @@ button:not(:disabled){cursor:pointer}button:not(:disabled):hover,.library:hover{
 #left,#right{touch-action:none;min-width:44px}kbd{padding:.05rem .3rem;border-radius:.2rem;background:#0e1b20;color:var(--jade);font-size:.8rem}
 :focus-visible{outline:2px solid #ffe1a2;outline-offset:3px}.instructions{margin:.25rem 0 0;color:var(--dim);font-size:.9rem}
 @media(max-width:570px){.fighter{padding:.35rem .42rem .44rem}.name{margin-bottom:.3rem}progress{height:.32rem}.arena{border-radius:.45rem}.panel{padding-top:.65rem}.event{padding:.22rem .45rem}}
+
+.arena .combat{position:relative}
+.arena .scenery{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#scenery-motion[aria-pressed=true]{border-color:#6a9f8e;color:var(--jade)}

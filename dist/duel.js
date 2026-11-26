@@ -1,6 +1,6 @@
 'use strict';
 
-const canvas = document.querySelector('canvas');
+const canvas = document.querySelector('.combat');
 const ctx = canvas.getContext('2d');
 const byId = id => document.getElementById(id);
 const buttons = [...document.querySelectorAll('[data-move]')];
