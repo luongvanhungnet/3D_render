@@ -1,0 +1,29 @@
+.report{max-width:1060px}
+.report nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1.2rem;border-bottom:1px solid var(--edge)}
+.report h1{font-size:clamp(2.5rem,6.8vw,5.3rem);margin:clamp(1.85rem,5vw,4rem) 0 .9rem;line-height:1.03}
+.report .lead{color:var(--dim);max-width:67ch;font-size:1.125rem;margin:0 0 2rem}
+.finding{display:grid;grid-template-columns:minmax(10rem,auto) minmax(0,1fr);gap:1.3rem;align-items:center;padding:1.1rem 1.25rem;border:1px solid #4d7369;border-radius:.6rem;background:#223b36}
+.finding strong{color:var(--jade);font-size:clamp(1.45rem,3.3vw,2.35rem)}
+.finding p{margin:0;max-width:68ch}
+.report section{margin-top:2.3rem}
+.report h2{font:500 clamp(1.65rem,3.6vw,2.35rem)/1.1 Georgia,serif;margin:0 0 .95rem}
+.report section p{color:#d3e0da;max-width:82ch}
+.bars{display:grid;gap:.55rem;margin-bottom:1.4rem}
+.bars div{display:grid;grid-template-columns:6rem minmax(0,1fr) 5.8rem;gap:.65rem;align-items:center}
+.bar{height:1rem;border-radius:.25rem;background:#253b3e;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--jade)}
+.bar.smaller i{width:55.59%;background:var(--pink)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.table-wrap{overflow-x:auto;border:1px solid var(--edge);border-radius:.55rem}
+table{width:100%;border-collapse:collapse;background:#15242a}
+caption{text-align:left;padding:.65rem .85rem;color:var(--dim);background:#102025}
+th,td{padding:.72rem .85rem;vertical-align:top;text-align:left;border-top:1px solid var(--edge)}
+thead{background:#20373d}tbody th{font-weight:650;min-width:8rem}
+.estimator{background:#182d32;border:1px solid var(--edge);border-radius:.6rem;padding:1.2rem}
+.estimator label{display:flex;justify-content:space-between;gap:1rem;max-width:32rem}
+.estimator label output,.estimate-result output{color:var(--jade);font-weight:700}
+.estimator input{display:block;width:min(100%,32rem);margin:.75rem 0;accent-color:var(--jade)}
+.estimator .fine{margin-bottom:0;color:var(--dim);font-size:.9rem}
+.method{padding-bottom:1rem}
+.report-link{color:var(--jade);font-weight:650}
+@media(max-width:620px){.finding{grid-template-columns:1fr;gap:.35rem}th,td{padding:.55rem .5rem;font-size:.9rem}tbody th{min-width:5rem}.bars div{grid-template-columns:5rem minmax(0,1fr) 5.3rem;gap:.4rem}}

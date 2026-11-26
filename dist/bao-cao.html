@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c161b">
+<meta name="description" content="So sánh dung lượng và chi phí chạy hoạt ảnh sprite 2D và model 3D của Vân Sơn và Nguyệt Liên.">
+<title>Linh Vân Đài · Báo cáo tài nguyên hoạt ảnh</title>
+<link rel="stylesheet" href="duel.css">
+<link rel="stylesheet" href="report.css">
+<script src="report.js" defer></script>
+</head>
+<body>
+<main class="report">
+  <nav aria-label="Điều hướng"><a class="brand" href="./">LINH VÂN ĐÀI</a><a class="library" href="sprite.html">Bộ sprite gốc</a></nav>
+  <h1>Tài nguyên hoạt ảnh<br>2D và 3D</h1>
+  <p class="lead">So sánh sprite đang dùng trong trận đấu với bản GLB xuất từ cùng hai nhân vật, Vân Sơn và Nguyệt Liên.</p>
+  <div class="finding">
+    <strong>44% nhỏ hơn</strong>
+    <p>Hai tệp GLB chiếm <b>1,27 MiB</b>, so với <b>2,29 MiB</b> cho các sprite PNG và metadata. Khi chạy, bản 2D vẽ một vùng ảnh cho mỗi nhân vật. Bản 3D phải cập nhật khung xương và vẽ lưới mỗi khung hình.</p>
+  </div>
+  <section aria-labelledby="storage">
+    <h2 id="storage">Dung lượng lưu trữ</h2>
+    <div class="bars" role="img" aria-label="Tổng dung lượng. Bản 2D 2,29 MiB. Bản 3D 1,27 MiB.">
+      <div><span>Sprite 2D</span><span class="bar all"><i></i></span><b>2,29 MiB</b></div>
+      <div><span>Model 3D</span><span class="bar smaller"><i></i></span><b>1,27 MiB</b></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>Dung lượng tệp đo trực tiếp trên Codex Cloud</caption>
+        <thead><tr><th scope="col">Tài nguyên</th><th scope="col">Sprite PNG</th><th scope="col">Model GLB</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Vân Sơn</th><td>1 141 083 byte</td><td>644 460 byte</td></tr>
+          <tr><th scope="row">Nguyệt Liên</th><td>1 259 347 byte</td><td>690 572 byte</td></tr>
+          <tr><th scope="row">Metadata của trận đấu</th><td>1 103 byte</td><td>Tích hợp trong GLB</td></tr>
+          <tr><th scope="row">Tổng</th><td>2 401 533 byte</td><td>1 335 032 byte</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bản đấu 2D dùng hai hướng và bốn nhóm hoạt ảnh cho mỗi nhân vật, gồm đứng, đi, đánh và thi triển. Tổng cộng có 120 ô ảnh kích thước 256 × 256. GLB chứa lưới, vật liệu, khung xương và bốn clip tương ứng. Cùng một clip 3D dùng được ở mọi góc camera. Chi phí lưu trữ của sprite tăng khi render thêm hướng hoặc khung hình.</p>
+  </section>
+  <section aria-labelledby="runtime">
+    <h2 id="runtime">Chi phí khi chạy</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Công việc và dữ liệu của hai nhân vật trong một cảnh</caption>
+        <thead><tr><th scope="col">Hạng mục</th><th scope="col">Sprite 2D</th><th scope="col">Model 3D</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mỗi khung hình</th><td>Chọn ô atlas và gọi <code>drawImage</code> hai lần cho hai nhân vật. Chi phí còn phụ thuộc vào diện tích ảnh vẽ, pha alpha và hiệu ứng.</td><td>Nội suy clip, cập nhật tối đa 41 khớp mỗi nhân vật, biến dạng lưới theo xương, xử lý vật liệu và raster hóa 5 416 tam giác.</td></tr>
+          <tr><th scope="row">Dữ liệu ảnh và lưới</th><td>30 MiB nếu tám atlas PNG được giải mã đồng thời thành RGBA8. Mỗi nhân vật chiếm 15 MiB.</td><td>Khoảng 0,68 MiB cho các vùng dữ liệu đỉnh/chỉ số và hai texture RGBA8 32 × 32. Engine có thể đổi định dạng hoặc giữ thêm bản sao.</td></tr>
+          <tr><th scope="row">Góc nhìn và ánh sáng</th><td>Bóng và ánh sáng trên nhân vật đã được render sẵn. Mỗi hướng thêm cần bộ ảnh tương ứng.</td><td>Camera, ánh sáng và bóng có thể cập nhật theo cảnh. Chi phí phụ thuộc vào shader, độ phân giải, số nguồn sáng và bóng động.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>30 MiB là kích thước pixel thô, còn 0,68 MiB là kích thước các vùng dữ liệu được tính từ GLB và texture giải mã. Những số này không đo RAM hay VRAM thực tế. Chúng chưa tính bộ đệm khung hình, bản sao CPU/GPU, dữ liệu nội suy, bộ đệm biến dạng, mipmap hoặc trình điều khiển.</p>
+    <p>Chưa có phép đo FPS, thời gian CPU/GPU hay điện năng cho hai bộ dựng hình trên cùng thiết bị. Với camera cố định như trận đấu hiện tại, 2D bỏ được bước cập nhật xương và biến dạng lưới. Nếu cần nhiều hướng, ánh sáng động hoặc nhiều clip, 3D tái sử dụng cùng một model. Ưu thế FPS cần được kiểm tra trên thiết bị mục tiêu.</p>
+  </section>
+  <section class="estimator" aria-labelledby="estimate">
+    <h2 id="estimate">Thử thay đổi số hướng của sprite</h2>
+    <p>Mỗi nhân vật có 30 khung mỗi hướng và mỗi ô vẫn là 256 × 256 px. Ước tính bên dưới giả định tất cả ảnh đã được giải mã cùng lúc.</p>
+    <label for="angles">Số hướng mỗi nhân vật <output id="directions" for="angles">2</output></label>
+    <input type="range" id="angles" min="1" max="32" value="2" step="1">
+    <p class="estimate-result"><output id="total" for="angles">30 MiB</output> RGBA8 cho hai nhân vật · <output id="frames" for="angles">120 ô ảnh</output></p>
+    <p class="fine">Công thức tính MiB: 2 nhân vật × số hướng × 30 khung × 256 × 256 × 4 byte ÷ 1 048 576. Ở 16 hướng, kết quả là 240 MiB. Atlas đi bộ 16 hướng gốc chỉ có một clip và một nhân vật, tương đương 32 MiB pixel thô.</p>
+  </section>
+  <section class="method" aria-labelledby="method">
+    <h2 id="method">Cách đo và phạm vi</h2>
+    <p>Bản 2D được đo từ tám atlas PNG và <code>combat.json</code> đang dùng trên website. Bản 3D được xuất bằng Blender 4.3.2 dưới dạng GLB tiêu chuẩn, với các clip Idle, Walk, Punch và Jump. GLB giữ kiếm đeo lưng. Sprite đánh và thi triển hiển thị kiếm cầm tay. Cảnh nền, hiệu ứng kỹ năng và thư viện dựng hình nằm ngoài phép so sánh.</p>
+    <p>Model và clip gốc của Quaternius theo giấy phép CC0. <a href="https://opengameart.org/content/animated-human-low-poly">Nguồn Animated Human</a>.</p>
+  </section>
+</main>
+</body>
+</html>
