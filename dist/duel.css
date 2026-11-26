@@ -30,3 +30,6 @@ button:not(:disabled){cursor:pointer}button:not(:disabled):hover,.library:hover{
 .arena .combat{position:relative}
 .arena .scenery{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #scenery-motion[aria-pressed=true]{border-color:#6a9f8e;color:var(--jade)}
+
+.arena-world{position:relative;background:inherit}
+@media (prefers-reduced-motion:reduce){.arena-world{transform:none!important}}

@@ -17,8 +17,10 @@
     <div class="modes"><a class="library" href="bao-cao.html">Báo cáo 2D và 3D</a><a class="library" href="sprite.html">Bộ sprite gốc</a></div>
   </header>
   <section class="arena" aria-label="Trận đấu tại Linh Vân Đài">
-    <canvas class="scenery" width="960" height="540" aria-hidden="true"></canvas>
-    <canvas class="combat" width="1280" height="720" aria-label="Vân Sơn và Nguyệt Liên giao đấu trên đài đá"></canvas>
+    <div class="arena-world">
+      <canvas class="scenery" width="960" height="540" aria-hidden="true"></canvas>
+      <canvas class="combat" width="1280" height="720" aria-label="Vân Sơn và Nguyệt Liên giao đấu trên đài đá"></canvas>
+    </div>
     <div class="hud">
       <div class="fighter jade"><div class="name"><strong>Vân Sơn</strong><span id="hp-a">100 / 100</span></div><progress id="life-a" max="100" value="100" aria-label="Sinh lực Vân Sơn"></progress></div>
       <span class="versus" aria-hidden="true">✦</span>

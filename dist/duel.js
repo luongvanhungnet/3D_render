@@ -2,6 +2,8 @@
 
 const canvas = document.querySelector('.combat');
 const ctx = canvas.getContext('2d');
+const world = document.querySelector('.arena-world');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const byId = id => document.getElementById(id);
 const buttons = [...document.querySelectorAll('[data-move]')];
 const keyMoves = { KeyJ: 'normal', KeyQ: 'dash', KeyE: 'bolt', KeyR: 'seal' };
@@ -22,6 +24,7 @@ const touches = new Map();
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const mix = (a, b, t) => a + (b - a) * t;
 let sprites, actors, effects, bolts, now, lastTime;
+let shake = null;
 let manual = false, paused = false, finished = false;
 let announcement = '';
 let frameRequest;
@@ -45,6 +48,8 @@ function reset() {
   actors = [actor(0), actor(1)];
   now = 0;
   effects = [];
+  shake = null;
+  world.style.transform = '';
   bolts = [];
   finished = false;
   paused = false;
@@ -99,6 +104,46 @@ function fx(kind, x, y, color, lifetime, details = {}) {
   effects.push({ kind, x, y, color, start: now, until: now + lifetime, ...details });
 }
 
+function groundImpact(x, color, level) {
+  const radius = [42, 58, 103, 152][level];
+  const cracks = [];
+  if (level >= 2) {
+    const angleOffset = Math.random() * Math.PI;
+    const rays = level === 3 ? 8 : 5;
+    for (let ray = 0; ray < rays; ray++) {
+      const angle = angleOffset + ray * Math.PI * 2 / rays;
+      const length = radius * (.56 + Math.random() * .44);
+      const path = [[0, 0]];
+      for (let joint = 1; joint <= 5; joint++) {
+        const distance = length * joint / 5;
+        const bend = angle + (Math.random() - .5) * .56;
+        path.push([Math.cos(bend) * distance, Math.sin(bend) * distance * .33]);
+      }
+      cracks.push(path);
+      const [bx, by] = path[3];
+      const fork = angle + (ray % 2 ? .67 : -.74);
+      cracks.push([[bx, by], [bx + Math.cos(fork) * radius * .24, by + Math.sin(fork) * radius * .08]]);
+    }
+  }
+  if (cracks.length) {
+    fx('fracture', x, floor - 2, color, level === 3 ? 2.7 : 1.75, { cracks, level });
+  }
+  const particles = Array.from({ length: 5 + level * 4 }, (_, index) => ({
+    vx: (Math.random() - .5) * radius * 1.55,
+    vy: 14 + Math.random() * (26 + 12 * level),
+    size: 5 + Math.random() * (6 + level * 3),
+    delay: Math.random() * .13,
+    angle: Math.random() * Math.PI * 2,
+    chip: level > 1 && index % 3 === 0,
+  }));
+  fx('dust', x, floor - 2, color, .63 + .16 * level, { particles });
+  if (level > 0 && !reducedMotion.matches) {
+    const remaining = shake ? shake.strength * clamp(1 - (now - shake.start) / shake.duration, 0, 1) : 0;
+    const strength = [0, 3.1, 6.5, 11.5][level];
+    if (strength >= remaining) shake = { start: now, strength, duration: .19 + level * .085 };
+  }
+}
+
 function hurt(target, user, damage) {
   if (target.hp <= 0) return;
   target.hp = Math.max(0, target.hp - damage);
@@ -113,14 +158,17 @@ function trigger(user, target, action) {
   const { range, damage } = skills[move];
   const distance = Math.abs(target.x - user.x);
   if (move === 'bolt') {
+    groundImpact(user.x, user.color, 0);
     bolts.push({ user, target, facing, x: user.x + facing * 36, end: user.x + facing * range, color: user.color, born: now });
     return;
   }
   if (move === 'seal') {
+    groundImpact(mark, user.color, 3);
     fx('seal', mark, floor - 2, user.color, .67, { index: user.index });
     if (Math.abs(target.x - mark) <= 103 && Math.abs(mark - startX) <= range) hurt(target, user, damage);
     return;
   }
+  if (move === 'dash') groundImpact(user.x + facing * 30, user.color, 2);
   fx(move === 'dash' ? 'trail' : 'slash', user.x + facing * 38, floor - 108, user.color, .42, { facing, index: user.index });
   if (distance <= range && (target.x - user.x) * facing >= -30) hurt(target, user, damage);
 }
@@ -190,6 +238,7 @@ function updateBolts(dt) {
     const pastEnd = (bolt.x - bolt.end) * bolt.facing > 0;
     const crossed = bolt.target.x >= Math.min(before, bolt.x) - 26 && bolt.target.x <= Math.max(before, bolt.x) + 26;
     if (!pastEnd && crossed) {
+      groundImpact(bolt.target.x, bolt.color, 1);
       hurt(bolt.target, bolt.user, skills.bolt.damage);
       return false;
     }
@@ -237,6 +286,101 @@ function arc(x, y, rx, ry, rotation, start, end, color, width) {
   ctx.beginPath();
   ctx.ellipse(x, y, rx, ry, rotation, start, end);
   ctx.stroke();
+}
+
+function drawFracture(effect) {
+  const age = now - effect.start;
+  const alpha = clamp((effect.until - now) / .85, 0, 1);
+  const grow = clamp(age / .19, .05, 1);
+  ctx.save();
+  ctx.translate(effect.x, effect.y);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const [index, path] of effect.cracks.entries()) {
+    const progress = (path.length - 1) * grow;
+    if (index % 2 && grow < .52) continue;
+    const end = Math.floor(progress);
+    const visible = path.slice(0, end + 1);
+    if (end < path.length - 1) {
+      visible.push(path[end].map((value, axis) => mix(value, path[end + 1][axis], progress - end)));
+    }
+    const main = index % 2 === 0;
+    ctx.globalAlpha = alpha * .65;
+    line(visible.map(([x, y]) => [x, y + 1.7]), '#afaaa0', main ? 4.5 : 2.3);
+    ctx.globalAlpha = alpha * .94;
+    line(visible, '#111719', main ? 3.9 : 1.6);
+    ctx.globalAlpha = alpha * Math.max(0, 1 - age / .7) * .78;
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = effect.color;
+    line(visible, effect.color, main ? 1.4 : .8);
+    ctx.shadowBlur = 0;
+  }
+  const ring = clamp(age / .42, 0, 1);
+  if (ring < 1) {
+    const radius = 19 + ring * (effect.level === 3 ? 143 : 95);
+    ctx.globalAlpha = (1 - ring) * .58;
+    arc(0, 0, radius, radius * .29, 0, 0, Math.PI * 2, effect.color, 2);
+  }
+  ctx.restore();
+}
+
+function drawDust(effect, drawChips) {
+  const age = now - effect.start;
+  const life = effect.until - effect.start;
+  ctx.save();
+  for (const mote of effect.particles) {
+    if (mote.chip !== drawChips) continue;
+    const time = age - mote.delay;
+    if (time < 0) continue;
+    const progress = clamp(time / (life - mote.delay), 0, 1);
+    const opacity = Math.min(progress * 12, 1) * (1 - progress) ** 1.6;
+    const x = effect.x + mote.vx * (time + .08);
+    const y = effect.y - (mote.chip ? Math.max(0, mote.vy * 1.85 * time - 98 * time ** 2) : mote.vy * time);
+    if (mote.chip) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(mote.angle + time * 4);
+      ctx.globalAlpha = opacity * .88;
+      ctx.fillStyle = '#aaa097';
+      const size = mote.size * .36;
+      ctx.beginPath();
+      ctx.moveTo(-size, size * .3);
+      ctx.lineTo(-size * .15, -size);
+      ctx.lineTo(size, -size * .15);
+      ctx.lineTo(size * .4, size * .65);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    } else {
+      const radius = mote.size * (.6 + progress * 1.65);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(1.38, .61);
+      const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+      gradient.addColorStop(0, 'rgba(193,174,151,.64)');
+      gradient.addColorStop(.5, 'rgba(150,137,122,.36)');
+      gradient.addColorStop(1, 'rgba(130,121,110,0)');
+      ctx.globalAlpha = opacity * .74;
+      ellipse(0, 0, radius, radius, gradient);
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
+function drawShake() {
+  if (!shake) return;
+  const time = now - shake.start;
+  if (time >= shake.duration || reducedMotion.matches) {
+    shake = null;
+    world.style.transform = '';
+    return;
+  }
+  const strength = shake.strength * (1 - time / shake.duration) ** 2;
+  const dx = Math.sin(time * 125 + 1) * strength;
+  const dy = Math.cos(time * 154 + .8) * strength * .63;
+  const scale = 1 + 2 * Math.max(Math.abs(dx) / canvas.width, Math.abs(dy) / canvas.height);
+  world.style.transform = 'translate(' + 100 * dx / canvas.width + '%,' + 100 * dy / canvas.height + '%) scale(' + scale + ')';
 }
 
 function drawEffect(effect) {
@@ -337,17 +481,29 @@ function drawActor(fighter) {
 }
 
 function draw() {
+  drawShake();
   ctx.clearRect(0, 0, 1280, 720);
-  for (const effect of effects) if (effect.kind === 'warning') drawEffect(effect);
+  for (const effect of effects) {
+    if (effect.kind === 'warning') drawEffect(effect);
+    if (effect.kind === 'fracture') drawFracture(effect);
+    if (effect.kind === 'dust') drawDust(effect, false);
+  }
   for (const fighter of actors) drawActor(fighter);
   for (const bolt of bolts) drawBolt(bolt);
-  for (const effect of effects) if (effect.kind !== 'warning') drawEffect(effect);
+  for (const effect of effects) {
+    if (effect.kind === 'dust') drawDust(effect, true);
+    else if (effect.kind !== 'fracture' && effect.kind !== 'warning') drawEffect(effect);
+  }
 }
 
 function tick(timestamp) {
   const dt = lastTime === undefined ? 0 : Math.min(.035, (timestamp - lastTime) / 1000);
   lastTime = timestamp;
   if (!paused && !finished) step(dt);
+  else if (finished && (effects.length || shake)) {
+    now += dt;
+    effects = effects.filter(effect => now < effect.until);
+  }
   draw();
   frameRequest = requestAnimationFrame(tick);
 }
@@ -357,7 +513,6 @@ function playerMove(move) {
 }
 
 function bindControls() {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   byId('mode').addEventListener('click', () => {
     manual = !manual;
     held.clear();
@@ -400,7 +555,7 @@ function bindControls() {
   byId('mode').disabled = false;
   byId('reset').disabled = false;
   reset();
-  if (reduced.matches) { paused = true; syncControls(); }
+  if (reducedMotion.matches) { paused = true; syncControls(); }
 }
 
 async function loadSprites() {
