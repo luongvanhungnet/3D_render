@@ -1,0 +1,60 @@
+[
+  {
+    "right": 0,
+    "clips": {
+      "idle": {
+        "file": "nam-idle.png",
+        "count": 6,
+        "pivotY": 205.696,
+        "scale": 1.0
+      },
+      "walk": {
+        "file": "nam-walk.png",
+        "count": 8,
+        "pivotY": 205.696,
+        "scale": 1.0
+      },
+      "strike": {
+        "file": "nam-strike.png",
+        "count": 8,
+        "pivotY": 205.696,
+        "scale": 1.0
+      },
+      "cast": {
+        "file": "nam-cast.png",
+        "count": 8,
+        "pivotY": 210.16,
+        "scale": 1.30201
+      }
+    }
+  },
+  {
+    "right": 0,
+    "clips": {
+      "idle": {
+        "file": "nu-idle.png",
+        "count": 6,
+        "pivotY": 205.696,
+        "scale": 1.0
+      },
+      "walk": {
+        "file": "nu-walk.png",
+        "count": 8,
+        "pivotY": 205.696,
+        "scale": 1.0
+      },
+      "strike": {
+        "file": "nu-strike.png",
+        "count": 8,
+        "pivotY": 205.696,
+        "scale": 1.0
+      },
+      "cast": {
+        "file": "nu-cast.png",
+        "count": 8,
+        "pivotY": 210.16,
+        "scale": 1.30201
+      }
+    }
+  }
+]

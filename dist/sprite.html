@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101817">
+<meta name="description" content="Xem hoạt ảnh đi bộ 16 hướng của nhân vật Vân Sơn và tải bộ sprite PNG.">
+<title>Vân Sơn · Sprite Atlas</title>
+<link rel="stylesheet" href="style.css">
+<script src="viewer.js" defer></script>
+</head>
+<body>
+<main>
+  <header><span class="brand">VÂN SƠN</span><span class="tag">Bộ sprite nhân vật</span></header>
+  <div class="layout">
+    <section class="viewer" aria-labelledby="view-title">
+      <div class="view-head">
+        <h2 id="view-title">Xem hoạt ảnh</h2><output for="direction" id="angle">0°</output>
+      </div>
+      <div class="stage">
+        <div class="floor" aria-hidden="true"></div>
+        <canvas width="256" height="256" aria-label="Sprite Vân Sơn đi bộ"></canvas>
+        <span class="pivot" hidden aria-hidden="true"></span>
+      </div>
+      <div class="controls">
+        <label for="direction">Góc nhìn</label>
+        <input id="direction" type="range" min="0" max="15" step="1" value="0" disabled>
+        <div class="buttons">
+          <button id="play" type="button" disabled>Tạm dừng</button>
+          <label class="toggle"><input id="pivot" type="checkbox" disabled>Hiện điểm neo</label>
+        </div>
+        <p id="status" role="status">Đang tải hoạt ảnh…</p>
+      </div>
+    </section>
+    <section class="details">
+      <h1>Vân Sơn</h1>
+      <p class="intro">Kiếm khách áo ngọc với hoạt ảnh đi bộ lặp. Đổi góc nhìn để xem trang phục, dáng bước và kiếm đeo lưng ở cả 16 hướng.</p>
+      <dl>
+        <div><dt>Góc nhìn</dt><dd>16 × 22,5°</dd></div>
+        <div><dt>Khung hình</dt><dd>8 mỗi hướng</dd></div>
+        <div><dt>Kích thước ô</dt><dd>256 × 256 px</dd></div>
+        <div><dt>Định dạng</dt><dd>PNG trong suốt</dd></div>
+      </dl>
+      <a class="primary" href="van-son.zip" download>Tải bộ sprite ZIP</a>
+      <p class="included">Gồm atlas, metadata điểm neo và 128 ảnh PNG riêng.</p>
+      <div class="downloads">
+        <a href="atlas.png" download>Atlas PNG</a>
+        <a href="atlas.json" download>Metadata JSON</a>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <p>Model và clip Walk gốc của Quaternius, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Trang phục và phụ kiện được bổ sung trong Blender.</p>
+    <a href="https://opengameart.org/content/animated-human-low-poly">Nguồn model</a>
+  </footer>
+</main>
+</body>
+</html>

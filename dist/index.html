@@ -3,56 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101817">
-<meta name="description" content="Xem hoạt ảnh đi bộ 16 hướng của nhân vật Vân Sơn và tải bộ sprite PNG.">
-<title>Vân Sơn · Sprite Atlas</title>
-<link rel="stylesheet" href="style.css">
-<script src="viewer.js" defer></script>
+<meta name="theme-color" content="#0c161b">
+<meta name="description" content="Vân Sơn và Nguyệt Liên giao đấu trên đài đá giữa mây.">
+<title>Vân Sơn · Linh Vân Đài</title>
+<link rel="stylesheet" href="duel.css">
+<script src="duel.js" defer></script>
 </head>
 <body>
 <main>
-  <header><span class="brand">VÂN SƠN</span><span class="tag">Bộ sprite nhân vật</span></header>
-  <div class="layout">
-    <section class="viewer" aria-labelledby="view-title">
-      <div class="view-head">
-        <h2 id="view-title">Xem hoạt ảnh</h2><output for="direction" id="angle">0°</output>
-      </div>
-      <div class="stage">
-        <div class="floor" aria-hidden="true"></div>
-        <canvas width="256" height="256" aria-label="Sprite Vân Sơn đi bộ"></canvas>
-        <span class="pivot" hidden aria-hidden="true"></span>
-      </div>
-      <div class="controls">
-        <label for="direction">Góc nhìn</label>
-        <input id="direction" type="range" min="0" max="15" step="1" value="0" disabled>
-        <div class="buttons">
-          <button id="play" type="button" disabled>Tạm dừng</button>
-          <label class="toggle"><input id="pivot" type="checkbox" disabled>Hiện điểm neo</label>
-        </div>
-        <p id="status" role="status">Đang tải hoạt ảnh…</p>
-      </div>
-    </section>
-    <section class="details">
-      <h1>Vân Sơn</h1>
-      <p class="intro">Kiếm khách áo ngọc với hoạt ảnh đi bộ lặp. Đổi góc nhìn để xem trang phục, dáng bước và kiếm đeo lưng ở cả 16 hướng.</p>
-      <dl>
-        <div><dt>Góc nhìn</dt><dd>16 × 22,5°</dd></div>
-        <div><dt>Khung hình</dt><dd>8 mỗi hướng</dd></div>
-        <div><dt>Kích thước ô</dt><dd>256 × 256 px</dd></div>
-        <div><dt>Định dạng</dt><dd>PNG trong suốt</dd></div>
-      </dl>
-      <a class="primary" href="van-son.zip" download>Tải bộ sprite ZIP</a>
-      <p class="included">Gồm atlas, metadata điểm neo và 128 ảnh PNG riêng.</p>
-      <div class="downloads">
-        <a href="atlas.png" download>Atlas PNG</a>
-        <a href="atlas.json" download>Metadata JSON</a>
-      </div>
-    </section>
-  </div>
-  <footer>
-    <p>Model và clip Walk gốc của Quaternius, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Trang phục và phụ kiện được bổ sung trong Blender.</p>
-    <a href="https://opengameart.org/content/animated-human-low-poly">Nguồn model</a>
-  </footer>
+  <header>
+    <div><a class="brand" href="./">VÂN SƠN</a><h1>Linh Vân Đài</h1></div>
+    <a class="library" href="sprite.html">Bộ sprite gốc</a>
+  </header>
+  <section class="arena" aria-label="Trận đấu tại Linh Vân Đài">
+    <canvas width="1280" height="720" aria-label="Vân Sơn và Nguyệt Liên giao đấu trên đài đá"></canvas>
+    <div class="hud">
+      <div class="fighter jade"><div class="name"><strong>Vân Sơn</strong><span id="hp-a">100 / 100</span></div><progress id="life-a" max="100" value="100" aria-label="Sinh lực Vân Sơn"></progress></div>
+      <span class="versus" aria-hidden="true">✦</span>
+      <div class="fighter lotus"><div class="name"><strong>Nguyệt Liên</strong><span id="hp-b">100 / 100</span></div><progress id="life-b" max="100" value="100" aria-label="Sinh lực Nguyệt Liên"></progress></div>
+    </div>
+    <div class="result" id="result" hidden>
+      <strong id="winner" role="status"></strong>
+      <button id="rematch" type="button">Đấu lại</button>
+    </div>
+    <p class="event" id="event">Đang chuẩn bị trận đấu…</p>
+  </section>
+  <section class="panel" aria-label="Điều khiển trận đấu">
+    <div class="modes">
+      <button id="mode" type="button" disabled>Tự điều khiển</button>
+      <button id="pause" type="button" disabled>Tạm dừng</button>
+      <button id="reset" type="button" disabled>Đấu lại</button>
+    </div>
+    <div class="moves" aria-label="Di chuyển và kỹ năng">
+      <button id="left" type="button" aria-label="Di chuyển trái" disabled>◀</button>
+      <button id="right" type="button" aria-label="Di chuyển phải" disabled>▶</button>
+      <button data-move="normal" type="button" disabled><kbd>J</kbd> Đánh thường</button>
+      <button data-move="dash" type="button" disabled><kbd>Q</kbd> Xuyên Vân</button>
+      <button data-move="bolt" type="button" disabled><kbd>E</kbd> Thanh Phong</button>
+      <button data-move="seal" type="button" disabled><kbd>R</kbd> Thiên Kiếm</button>
+    </div>
+  </section>
+  <p class="instructions" id="instructions">Hai nhân vật tự giao đấu. Chọn <strong>Tự điều khiển</strong> để chơi Vân Sơn.</p>
 </main>
 </body>
 </html>
