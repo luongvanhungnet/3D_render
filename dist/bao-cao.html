@@ -14,7 +14,7 @@
 <main class="report">
   <nav aria-label="Điều hướng"><a class="brand" href="./">LINH VÂN ĐÀI</a><a class="library" href="sprite.html">Bộ sprite gốc</a></nav>
   <h1>Tài nguyên hoạt ảnh<br>2D và 3D</h1>
-  <p class="lead">So sánh sprite đang dùng trong trận đấu với bản GLB xuất từ cùng hai nhân vật, Vân Sơn và Nguyệt Liên.</p>
+  <p class="lead">So sánh sprite của bản đấu trước khi thêm combo kiếm với bản GLB xuất từ cùng hai nhân vật, Vân Sơn và Nguyệt Liên.</p>
   <div class="finding">
     <strong>44% nhỏ hơn</strong>
     <p>Hai tệp GLB chiếm <b>1,27 MiB</b>, so với <b>2,29 MiB</b> cho các sprite PNG và metadata. Khi chạy, bản 2D vẽ một vùng ảnh cho mỗi nhân vật. Bản 3D phải cập nhật khung xương và vẽ lưới mỗi khung hình.</p>
@@ -63,9 +63,13 @@
     <p class="estimate-result"><output id="total" for="angles">30 MiB</output> RGBA8 cho hai nhân vật · <output id="frames" for="angles">120 ô ảnh</output></p>
     <p class="fine">Công thức tính MiB: 2 nhân vật × số hướng × 30 khung × 256 × 256 × 4 byte ÷ 1 048 576. Ở 16 hướng, kết quả là 240 MiB. Atlas đi bộ 16 hướng gốc chỉ có một clip và một nhân vật, tương đương 32 MiB pixel thô.</p>
   </section>
+  <section aria-labelledby="combo-update">
+    <h2 id="combo-update">Bản đấu có combo kiếm</h2>
+    <p>Bản hiện tại có 12 atlas với 200 ô ảnh. Tổng dung lượng atlas PNG và metadata là 2 991 443 byte (2,85 MiB). Nếu giải mã đồng thời sang RGBA8, riêng dữ liệu ảnh chiếm 50 MiB. Bản GLB trong phép đo trên dùng bộ clip cũ.</p>
+  </section>
   <section class="method" aria-labelledby="method">
     <h2 id="method">Cách đo và phạm vi</h2>
-    <p>Bản 2D được đo từ tám atlas PNG và <code>combat.json</code> đang dùng trên website. Bản 3D được xuất bằng Blender 4.3.2 dưới dạng GLB tiêu chuẩn, với các clip Idle, Walk, Punch và Jump. GLB giữ kiếm đeo lưng. Sprite đánh và thi triển hiển thị kiếm cầm tay. Cảnh nền, hiệu ứng kỹ năng và thư viện dựng hình nằm ngoài phép so sánh.</p>
+    <p>Bản 2D được đo từ tám atlas PNG và <code>combat.json</code> của bản đấu trước khi thêm combo kiếm. Bản 3D được xuất bằng Blender 4.3.2 dưới dạng GLB tiêu chuẩn, với các clip Idle, Walk, Punch và Jump. GLB giữ kiếm đeo lưng. Sprite đánh và thi triển hiển thị kiếm cầm tay. Cảnh nền, hiệu ứng kỹ năng và thư viện dựng hình nằm ngoài phép so sánh.</p>
     <p>Model và clip gốc của Quaternius theo giấy phép CC0. <a href="https://opengameart.org/content/animated-human-low-poly">Nguồn Animated Human</a>.</p>
   </section>
 </main>

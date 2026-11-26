@@ -8,11 +8,25 @@ const byId = id => document.getElementById(id);
 const buttons = [...document.querySelectorAll('[data-move]')];
 const keyMoves = { KeyJ: 'normal', KeyQ: 'dash', KeyE: 'bolt', KeyR: 'seal' };
 const skills = {
-  normal: { duration: .63, trigger: .30, range: 132, damage: 8, cooldown: .66, clip: 'strike' },
+  normal: { duration: .49, trigger: .235, range: 142, damage: 6, cooldown: .62, clip: 'strike', advance: 21 },
   dash: { duration: .80, trigger: .44, range: 155, damage: 13, cooldown: 2.65, clip: 'strike' },
   bolt: { duration: .94, trigger: .40, range: 625, damage: 11, cooldown: 3.45, clip: 'cast' },
   seal: { duration: 1.30, trigger: .96, range: 570, damage: 19, cooldown: 5.8, clip: 'cast' },
 };
+const swordChain = [
+  skills.normal,
+  { duration: .47, trigger: .225, range: 154, damage: 7, clip: 'rise', advance: 27 },
+  { duration: .68, trigger: .32, range: 166, damage: 11, clip: 'fall', advance: 34 },
+];
+const swordLabels = [
+  ['Hoành kiếm', 'Vân thăng', 'Phá Thạch'],
+  ['Liên Hoa Trảm', 'Nguyệt Thăng', 'Lạc Nguyệt'],
+];
+
+function actionSkill(action) {
+  return action.move === 'normal' ? swordChain[action.chain] : skills[action.move];
+}
+
 const names = [
   { normal: 'Kiếm kích', dash: 'Xuyên Vân', bolt: 'Thanh Phong', seal: 'Thiên Kiếm' },
   { normal: 'Liên hoa trảm', dash: 'Ảnh Liên', bolt: 'Liên Hoa Phiến', seal: 'Nguyệt Ấn' },
@@ -34,7 +48,7 @@ function actor(index) {
     index, x: index ? 906 : 374, facing: index ? -1 : 1,
     name: index ? 'Nguyệt Liên' : 'Vân Sơn', color: index ? '#ff9dda' : '#83ffd3',
     hp: 100, action: null, ready: {}, nextAI: .48 + index * .37,
-    moving: false, walkTime: 0, hurtUntil: 0, combo: 0,
+    moving: false, walkTime: 0, hurtUntil: 0, aiOpening: 0,
   };
 }
 
@@ -64,7 +78,7 @@ function syncControls() {
   byId('pause').textContent = paused ? 'Tiếp tục' : 'Tạm dừng';
   byId('mode').textContent = manual ? 'Xem tự đấu' : 'Tự điều khiển';
   byId('instructions').innerHTML = manual
-    ? 'Bạn đang chơi <strong>Vân Sơn</strong>. Dùng A/D hoặc phím mũi tên để di chuyển. Dùng J, Q, E, R hoặc các nút trên màn hình để ra đòn.'
+    ? 'Bạn đang chơi <strong>Vân Sơn</strong>. Dùng A/D hoặc phím mũi tên để di chuyển. Nhấn J hoặc nút Kiếm combo ba lần liên tiếp để nối đòn. Dùng Q, E, R để thi triển kỹ năng.'
     : 'Hai nhân vật tự giao đấu. Chọn <strong>Tự điều khiển</strong> để chơi Vân Sơn.';
   paintHUD();
 }
@@ -79,8 +93,10 @@ function paintHUD() {
   for (const button of buttons) {
     const move = button.dataset.move;
     const wait = Math.max(0, (actors[0].ready[move] || 0) - now);
-    button.disabled = !manual || paused || finished || !!actors[0].action || wait > 0;
-    button.title = wait > 0 ? 'Hồi chiêu ' + wait.toFixed(1) + ' giây' : names[0][move];
+    const action = actors[0].action;
+    const chainReady = move === 'normal' && action?.move === 'normal' && action.chain + action.queued < 2;
+    button.disabled = !manual || paused || finished || (!chainReady && (!!action || wait > 0));
+    button.title = chainReady ? 'Nối nhát kiếm kế tiếp' : wait > 0 ? 'Hồi chiêu ' + wait.toFixed(1) + ' giây' : names[0][move];
   }
   for (const id of ['left', 'right']) byId(id).disabled = !manual || paused || finished;
 }
@@ -90,14 +106,22 @@ function startMove(user, target, move) {
   const skill = skills[move];
   const facing = target.x >= user.x ? 1 : -1;
   user.facing = facing;
-  user.action = { move, start: now, startX: user.x, mark: target.x, facing, fired: false };
+  user.action = { move, start: now, startX: user.x, mark: target.x, facing, fired: false, chain: 0, queued: 0 };
   user.ready[move] = now + skill.cooldown;
   user.moving = false;
-  announce(user.name + ' · ' + names[user.index][move]);
+  announceMove(user);
   if (move === 'seal') {
     fx('warning', target.x, floor - 3, user.color, skill.trigger, { index: user.index });
   }
   return true;
+}
+
+function announceMove(user) {
+  const { move, chain } = user.action;
+  const label = move === 'normal'
+    ? swordLabels[user.index][chain] + ' · ' + (chain + 1) + '/3'
+    : names[user.index][move];
+  announce(user.name + ' · ' + label);
 }
 
 function fx(kind, x, y, color, lifetime, details = {}) {
@@ -155,7 +179,7 @@ function hurt(target, user, damage) {
 function trigger(user, target, action) {
   const move = action.move;
   const { startX, facing, mark } = action;
-  const { range, damage } = skills[move];
+  const { range, damage } = actionSkill(action);
   const distance = Math.abs(target.x - user.x);
   if (move === 'bolt') {
     groundImpact(user.x, user.color, 0);
@@ -168,35 +192,64 @@ function trigger(user, target, action) {
     if (Math.abs(target.x - mark) <= 103 && Math.abs(mark - startX) <= range) hurt(target, user, damage);
     return;
   }
-  if (move === 'dash') groundImpact(user.x + facing * 30, user.color, 2);
-  fx(move === 'dash' ? 'trail' : 'slash', user.x + facing * 38, floor - 108, user.color, .42, { facing, index: user.index });
+  if (move === 'dash') {
+    groundImpact(user.x + facing * 30, user.color, 2);
+    fx('trail', user.x + facing * 38, floor - 108, user.color, .42, { facing, index: user.index });
+  } else {
+    const chain = action.chain;
+    fx('sword-arc', user.x + facing * (42 + chain * 8), floor - 124, user.color,
+      .35 + chain * .09, { facing, chain, index: user.index });
+    if (chain === 2) groundImpact(user.x + facing * 86, user.color, 2);
+  }
   if (distance <= range && (target.x - user.x) * facing >= -30) hurt(target, user, damage);
 }
 
 function updateAction(user, target) {
   const action = user.action;
-  const skill = skills[action.move];
+  const skill = actionSkill(action);
   const elapsed = now - action.start;
   if (action.move === 'dash' && elapsed < skill.trigger + .05) {
     const amount = clamp((elapsed - .08) / .38, 0, 1);
     const maxTravel = clamp((action.mark - action.startX) * action.facing - 65, 0, 285);
     user.x = clamp(action.startX + action.facing * maxTravel * (1 - (1 - amount) ** 3), ...bounds);
   }
+  if (action.move === 'normal') {
+    const maxTravel = clamp((action.mark - action.startX) * action.facing - 69, 0, skill.advance);
+    const progress = clamp(elapsed / skill.trigger, 0, 1);
+    const nextX = action.startX + action.facing * maxTravel * (1 - (1 - progress) ** 2);
+    if (Math.abs(nextX - target.x) >= 58 && (target.x - nextX) * action.facing > 0) {
+      user.x = clamp(nextX, ...bounds);
+    }
+  }
   if (!action.fired && elapsed >= skill.trigger) {
     action.fired = true;
     trigger(user, target, action);
   }
-  if (elapsed >= skill.duration) user.action = null;
+  if (elapsed < skill.duration) return;
+  const aiFollows = (user.index || !manual) && Math.abs(target.x - user.x) <= 166;
+  if (action.move === 'normal' && action.chain < 2 && target.hp > 0 && (action.queued || aiFollows)) {
+    const facing = target.x >= user.x ? 1 : -1;
+    user.facing = facing;
+    user.action = { move: 'normal', start: now, startX: user.x, mark: target.x,
+      facing, fired: false, chain: action.chain + 1, queued: Math.max(0, action.queued - 1) };
+    announceMove(user);
+    return;
+  }
+  if (action.move === 'normal') {
+    user.ready.normal = now + .19;
+    user.nextAI = Math.max(user.nextAI, now + .34);
+  }
+  user.action = null;
 }
 
 function chooseAI(user, target, distance) {
   if (now < user.nextAI) return false;
   const opening = user.index ? ['bolt', 'dash', 'normal', 'seal'] : ['dash', 'normal', 'bolt', 'seal'];
   for (let step = 0; step < opening.length; step++) {
-    const move = opening[(user.combo + step) % opening.length];
+    const move = opening[(user.aiOpening + step) % opening.length];
     const usableRange = move === 'dash' ? 375 : skills[move].range * .92;
     if (distance <= usableRange && startMove(user, target, move)) {
-      user.combo = (user.combo + step + 1) % opening.length;
+      user.aiOpening = (user.aiOpening + step + 1) % opening.length;
       user.nextAI = now + skills[move].duration + .38 + (user.index ? .18 : 0);
       return true;
     }
@@ -383,6 +436,40 @@ function drawShake() {
   world.style.transform = 'translate(' + 100 * dx / canvas.width + '%,' + 100 * dy / canvas.height + '%) scale(' + scale + ')';
 }
 
+function drawSwordArc(effect, phase) {
+  const { chain, color, facing, index, x, y } = effect;
+  const sweeps = [
+    { rx: 119, ry: 32, rotation: -.15, start: -1.35, end: 1.05 },
+    { rx: 108, ry: 50, rotation: -.72, start: -1.12, end: 1.37 },
+    { rx: 114, ry: 53, rotation: .84, start: -1.38, end: 1.56 },
+  ];
+  const sweep = sweeps[chain];
+  ctx.translate(x, y + (chain === 1 ? -15 : 5));
+  ctx.scale(facing, 1);
+  const direction = chain === 1 ? -1 : 1;
+  const rotation = sweep.rotation + (index ? .12 : 0) + direction * phase * .32;
+  const progress = clamp(.28 + phase * 3, 0, 1);
+  const end = mix(sweep.start, sweep.end, progress);
+  ctx.beginPath();
+  ctx.ellipse(0, 0, sweep.rx + phase * 16, sweep.ry, rotation, sweep.start, end);
+  ctx.ellipse(0, 0, sweep.rx * .73 + phase * 16, sweep.ry * .66, rotation, end, sweep.start, true);
+  ctx.closePath();
+  const gradient = ctx.createLinearGradient(-45, -60, 103, 43);
+  gradient.addColorStop(0, 'transparent');
+  gradient.addColorStop(.45, color + '73');
+  gradient.addColorStop(.8, color);
+  gradient.addColorStop(1, '#fff7dc');
+  ctx.fillStyle = gradient;
+  ctx.globalAlpha = (1 - phase) * .72;
+  ctx.fill();
+  ctx.globalAlpha = (1 - phase) * .93;
+  arc(0, 0, sweep.rx + phase * 16, sweep.ry, rotation, sweep.start, end, color, chain === 2 ? 4.8 : 3);
+  arc(0, 0, sweep.rx * .9, sweep.ry * .83, rotation + direction * .14, sweep.start + .12, end + .21, '#fff9e8', 1.6);
+  if (chain === 2) {
+    arc(3, 2, sweep.rx * .83 + phase * 24, sweep.ry * .85, rotation - .5, -.62, 1.46, color, 2.6);
+  }
+}
+
 function drawEffect(effect) {
   const { kind, x, y, color, facing = 1, index = 0 } = effect;
   const phase = clamp((now - effect.start) / (effect.until - effect.start), 0, 1);
@@ -390,7 +477,9 @@ function drawEffect(effect) {
   ctx.globalAlpha = kind === 'warning' ? .35 + .6 * phase : 1 - phase;
   ctx.shadowBlur = 20;
   ctx.shadowColor = color;
-  if (kind === 'warning' || kind === 'seal') {
+  if (kind === 'sword-arc') {
+    drawSwordArc(effect, phase);
+  } else if (kind === 'warning' || kind === 'seal') {
     const width = kind === 'seal' ? 90 + phase * 55 : 87 + phase * 12;
     arc(x, y, width, width * .26, 0, 0, Math.PI * 2, color, 3.5);
     arc(x, y, width * .80, width * .19, 0, 0, Math.PI * 2, '#fff8dd', 1.4);
@@ -460,11 +549,14 @@ function drawActor(fighter) {
   let frame = fighter.moving ? Math.floor(fighter.walkTime * 12) : Math.floor(now * 5);
   let lean = 0;
   if (action) {
-    const skill = skills[action.move];
+    const skill = actionSkill(action);
     const phase = clamp((now - action.start) / skill.duration, 0, .999);
     clip = skill.clip;
     frame = Math.floor(phase * sprites[index].clips[clip].count);
-    lean = action.move === 'dash' ? facing * Math.sin(phase * Math.PI) * .12 : 0;
+    if (action.move === 'dash' || action.move === 'normal') {
+      const tilt = action.move === 'dash' ? .12 : [.06, -.09, .14][action.chain];
+      lean = facing * Math.sin(phase * Math.PI) * tilt;
+    }
   }
   const sprite = sprites[index].clips[clip];
   const side = facing > 0 ? sprites[index].right : 1 - sprites[index].right;
@@ -509,7 +601,13 @@ function tick(timestamp) {
 }
 
 function playerMove(move) {
-  if (manual) startMove(actors[0], actors[1], move);
+  if (!manual || paused || finished) return;
+  const action = actors[0].action;
+  if (move === 'normal' && action?.move === 'normal' && action.chain + action.queued < 2) {
+    action.queued += 1;
+    return;
+  }
+  startMove(actors[0], actors[1], move);
 }
 
 function bindControls() {

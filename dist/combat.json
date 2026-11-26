@@ -5,26 +5,38 @@
       "idle": {
         "file": "nam-idle.png",
         "count": 6,
-        "pivotY": 205.696,
-        "scale": 1.0
+        "pivotY": 200.957,
+        "scale": 1.26174
       },
       "walk": {
         "file": "nam-walk.png",
         "count": 8,
-        "pivotY": 205.696,
-        "scale": 1.0
+        "pivotY": 200.957,
+        "scale": 1.26174
       },
       "strike": {
         "file": "nam-strike.png",
-        "count": 8,
-        "pivotY": 205.696,
-        "scale": 1.0
+        "count": 9,
+        "pivotY": 200.957,
+        "scale": 1.26174
+      },
+      "rise": {
+        "file": "nam-rise.png",
+        "count": 9,
+        "pivotY": 200.957,
+        "scale": 1.26174
+      },
+      "fall": {
+        "file": "nam-fall.png",
+        "count": 10,
+        "pivotY": 200.957,
+        "scale": 1.26174
       },
       "cast": {
         "file": "nam-cast.png",
         "count": 8,
-        "pivotY": 210.16,
-        "scale": 1.30201
+        "pivotY": 208.006,
+        "scale": 1.44966
       }
     }
   },
@@ -34,26 +46,38 @@
       "idle": {
         "file": "nu-idle.png",
         "count": 6,
-        "pivotY": 205.696,
-        "scale": 1.0
+        "pivotY": 200.957,
+        "scale": 1.26174
       },
       "walk": {
         "file": "nu-walk.png",
         "count": 8,
-        "pivotY": 205.696,
-        "scale": 1.0
+        "pivotY": 200.957,
+        "scale": 1.26174
       },
       "strike": {
         "file": "nu-strike.png",
-        "count": 8,
-        "pivotY": 205.696,
-        "scale": 1.0
+        "count": 9,
+        "pivotY": 200.957,
+        "scale": 1.26174
+      },
+      "rise": {
+        "file": "nu-rise.png",
+        "count": 9,
+        "pivotY": 200.957,
+        "scale": 1.26174
+      },
+      "fall": {
+        "file": "nu-fall.png",
+        "count": 10,
+        "pivotY": 200.957,
+        "scale": 1.26174
       },
       "cast": {
         "file": "nu-cast.png",
         "count": 8,
-        "pivotY": 210.16,
-        "scale": 1.30201
+        "pivotY": 208.006,
+        "scale": 1.44966
       }
     }
   }

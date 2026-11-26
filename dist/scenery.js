@@ -220,7 +220,7 @@
     return flight.y + Math.sin(t * .47 + flight.start) * 16 + 3 * Math.sin(t * .19);
   }
 
-  function drawFlyers(t, sprites) {
+  function drawFlyers(t, flyersSprites) {
     flyers.forEach((flight, index) => {
       const track = cycle(flight.start + t * flight.speed, width + 370) - 185;
       const x = flight.facing > 0 ? track : width - track;
@@ -253,15 +253,25 @@
       ctx.closePath();
       ctx.fill();
       ctx.shadowBlur = 0;
-      const frame = Math.floor(t * 3.6 + index * 2) % 6;
-      const side = flight.facing > 0 ? 0 : 1;
-      const size = flight.size;
-      ctx.drawImage(sprites[index], frame * 256, side * 256, 256, 256, -128 * size, -205.7 * size, 256 * size, 256 * size);
+      const { clip, right, atlas } = flyersSprites[index];
+      const frame = Math.floor(t * 3.6 + index * 2) % clip.count;
+      const side = flight.facing > 0 ? right : 1 - right;
+      const size = flight.size * clip.scale;
+      ctx.drawImage(atlas, frame * 256, side * 256, 256, 256, -128 * size, -clip.pivotY * size, 256 * size, 256 * size);
       ctx.restore();
     });
   }
 
-  Promise.all(['linh-van.webp', 'nam-idle.png', 'nu-idle.png'].map(image)).then(([backdrop, ...sprites]) => {
+  async function loadFlyers() {
+    const response = await fetch('combat.json');
+    if (!response.ok) throw new Error('combat metadata');
+    const data = await response.json();
+    return Promise.all(data.map(async ({ right, clips: { idle: clip } }) => ({
+      right, clip, atlas: await image(clip.file),
+    })));
+  }
+
+  Promise.all([image('linh-van.webp'), loadFlyers()]).then(([backdrop, sprites]) => {
     const crowns = crownLayers(backdrop);
     let active = !reduced.matches;
     let elapsed = 0;
